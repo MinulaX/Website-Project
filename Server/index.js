@@ -14,7 +14,7 @@ const app = express();
 // Two types of middleware:
 // 1. Express specific
 
-app.use(cors({ origin: "https://todoapp-frontend-6g63.onrender.com" })); // CORS middleware - Cross Origin Resource Sharing - * is a wildcard (all)
+app.use(cors({ origin: "*" })); // CORS middleware - Cross Origin Resource Sharing - * is a wildcard (all)
 app.use(express.json()); // allows the server to read incoming JSON
 
 // 2. Custom functions
