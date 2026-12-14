@@ -1,0 +1,464 @@
+/*NEW TASK STYLING*/
+.create-task {
+  display: flex;
+  width: 100%;
+}
+
+.heading-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: whitesmoke;
+  width: 30%;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px;
+  background: rgb(8, 8, 75);
+  border-radius: 1px 25px 25px 25px;
+}
+.form-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  margin-top: 10px;
+  padding: 10px;
+  width: 70%;
+}
+
+.form {
+  width: max-content;
+  border: 2px solid rgba(62, 62, 117, 0.596);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+#taskForm {
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+}
+
+#taskForm button {
+  width: max-content;
+  align-self: flex-end;
+  padding: 10px 20px;
+  border-radius: 15px;
+  border-style: solid;
+  border-color: rgba(0, 0, 255, 0.756);
+  border-width: 0 3px 3px 0;
+  background: rgba(147, 147, 255, 0.545);
+  transition: all 0.1s;
+}
+
+#taskForm button:hover {
+  transform: scale(0.95);
+}
+
+#taskForm input {
+  margin-bottom: 8px;
+  padding: 3px;
+  border-radius: 5px;
+}
+
+#checkBox {
+  align-self: flex-start;
+  transform: scale(1.3);
+}
+
+/*TASKS STYLING*/
+#tasks {
+  display: none;
+}
+
+.render-tasks-wrapper {
+  margin: 40px;
+  padding: 20px;
+  border: solid 1px lightblue;
+  border-radius: 14px;
+  min-height: 150px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px; /* Vertical gap between "cards" */
+}
+
+thead th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid #000;
+  font-weight: 600;
+}
+
+tbody tr {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+tbody tr:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+tbody td {
+  padding: 1rem;
+  background: #fff;
+}
+
+tbody td:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+tbody td:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.overdue .row-title,
+.overdue .row-description,
+.overdue .row-startDate,
+.overdue .row-dueDate,
+.overdue .row-location,
+.overdue .row-isCompleted {
+  color: red;
+}
+
+.completed .row-title,
+.completed .row-description,
+.completed .row-startDate,
+.completed .row-dueDate,
+.completed .row-location {
+  text-decoration: line-through;
+  color: green;
+}
+
+.completed .row-isCompleted {
+  color: green;
+}
+
+.row-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn {
+  margin: 0;
+  padding: 7px 16px;
+  border: 1px solid rgb(130, 196, 255);
+  border-radius: 25px;
+  background-color: rgb(174, 217, 255);
+  transition: all 0.4s;
+}
+
+.del-btn {
+  margin: 0;
+  padding: 7px 16px;
+  border: 1px solid rgb(255, 130, 153);
+  border-radius: 25px;
+  background-color: rgb(255, 160, 178);
+  transition: all 0.4s;
+}
+
+.complete-btn {
+  margin: 0;
+  padding: 7px 16px;
+  border: 1px solid rgb(138, 255, 130);
+  border-radius: 25px;
+  background-color: rgb(187, 255, 182);
+  transition: all 0.4s;
+}
+
+.edit-btn:hover,
+.del-btn:hover,
+.complete-btn:hover {
+  background-color: transparent;
+  transform: scale(0.9);
+}
+
+/*GLOBAL ACTIONS STYLING*/
+#globalActions {
+  margin-top: 15px;
+  display: none;
+  justify-content: end;
+  gap: 25px;
+}
+
+.delete-all-btn {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background-color: black;
+  transition: all 0.4s;
+  color: white;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.delete-all-btn:hover {
+  border: none;
+  background-color: rgb(134, 0, 0);
+  border: 1px solid black;
+}
+
+.filter-notcompleted {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid black;
+  border-radius: 10px;
+  background-color: white;
+  transition: all 0.4s;
+  font-weight: 600;
+}
+
+.filter-notcompleted:hover {
+  background-color: rgb(231, 235, 239);
+}
+
+.filter-overdue {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid rgb(232, 102, 8);
+  border-radius: 10px;
+  background-color: rgb(251, 132, 48);
+  transition: all 0.4s;
+  font-weight: 600;
+}
+
+.filter-overdue:hover {
+  background-color: rgb(238, 101, 4);
+}
+
+.filter-reset {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid rgb(232, 225, 8);
+  border-radius: 10px;
+  background-color: rgb(255, 249, 86);
+  transition: all 0.4s;
+  font-weight: 600;
+  display: none;
+}
+
+.filter-reset:hover {
+  background-color: rgb(231, 224, 38);
+}
+
+/*POPOVER STYLING*/
+#popoverDiv {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  width: 100vw;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background-color: rgba(0, 0, 0, 0.833);
+}
+
+.edit-form {
+  border: 1px solid lightgray;
+  border-radius: 15px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 25px;
+}
+
+#editForm {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  width: 100%;
+  border: 1px solid darkslategray;
+  border-radius: 30px;
+  min-width: 30vw;
+}
+
+#editForm button {
+  width: max-content;
+  align-self: flex-end;
+  padding: 10px 20px;
+  border-radius: 15px;
+  border-style: solid;
+  border-color: rgba(0, 0, 255, 0.756);
+  border-width: 0 3px 3px 0;
+  background: rgba(147, 147, 255, 0.545);
+  transition: all 0.1s;
+}
+
+#editForm button:hover {
+  transform: scale(0.95);
+}
+
+#editForm input {
+  margin-bottom: 12px;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+#editCheckBox {
+  align-self: flex-start;
+  transform: scale(1.3);
+}
+
+#closePopover {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  padding: 1px;
+  border: 1px solid gray;
+  border-radius: 50%;
+  text-align: center;
+  transition: all 0.1s;
+  cursor: default;
+}
+
+#closePopover:hover {
+  background-color: rgb(235, 235, 235);
+  transform: scale(0.9);
+}
+
+/*ERROR STYLING*/
+.error-message {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  min-width: 300px;
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px;
+  border-radius: 30px;
+  background: rgba(254, 139, 139, 0.579);
+  color: rgb(62, 2, 2);
+  font-weight: 600;
+
+  /* Hidden state */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s linear 0.4s;
+}
+
+.error-message.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s;
+}
+
+/*SUCCESS STYLING*/
+.success-message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+
+  min-width: 300px;
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px;
+  border-radius: 30px;
+  background: rgba(132, 159, 255, 0.6);
+  color: rgb(0, 0, 0);
+  font-weight: 600;
+
+  /* Hidden state */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s linear 0.4s;
+}
+
+.success-message.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s;
+}
+
+/*LOADER STYLING*/
+.loader {
+  --color-1: #2d2b74;
+  --size: 1.5px;
+
+  width: calc(20 * var(--size));
+  height: calc(12 * var(--size));
+  display: none;
+  margin: 20px 0px 0px 150px;
+  position: relative;
+  border-radius: calc(4 * var(--size));
+  color: var(--color-1);
+  background: currentColor;
+  box-sizing: border-box;
+  animation: animloader 0.6s 0.3s ease infinite alternate;
+}
+.loader::after,
+.loader::before {
+  content: "";
+  box-sizing: border-box;
+  width: calc(20 * var(--size));
+  height: calc(12 * var(--size));
+  background: currentColor;
+  position: absolute;
+  border-radius: calc(4 * var(--size));
+  top: 0;
+  right: 110%;
+  animation: animloader 0.6s ease infinite alternate;
+}
+.loader::after {
+  left: 110%;
+  right: auto;
+  animation-delay: 0.6s;
+}
+
+@keyframes animloader {
+  0% {
+    width: calc(20 * var(--size));
+  }
+  100% {
+    width: calc(48 * var(--size));
+  }
+}

@@ -1,0 +1,29 @@
+#content {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#loginWrapper {
+  padding: 40px;
+  border-radius: 30px;
+  border: 1px solid rgba(128, 128, 128, 0.258);
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#loginForm input {
+  padding: 10px;
+  border-radius: 15px;
+}
+
+#loginForm button {
+  background-color: rgb(119, 189, 255);
+  border-radius: 15px;
+  padding: 10px 30px;
+}

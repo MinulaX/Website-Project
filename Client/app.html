@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO APP</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="newsletter.css" />
+    <script src="auth.js"></script>
+  </head>
+  <body>
+    <section class="create-task">
+      <div class="heading-wrapper">
+        <div class="heading">
+          <h1>EQC</h1>
+          <h1>TODO APP</h1>
+        </div>
+      </div>
+      <div class="form-wrapper">
+        <div class="form">
+          <h3 style="margin-top: 5px">Create a Task</h3>
+          <form id="taskForm">
+            <label for="title">Title</label>
+            <input name="title" id="title" type="text" required />
+            <label for="description">Description</label>
+            <input name="description" id="description" type="text" required />
+            <label for="location">Location</label>
+            <input name="location" id="location" type="text" />
+            <label for="startDate">Start Date</label>
+            <input name="startDate" id="startDate" type="date" />
+            <label for="dueDate">Due Date</label>
+            <input name="dueDate" id="dueDate" type="date" required />
+            <label for="checkBox">Task is Completed</label>
+            <input id="checkBox" name="isCompleted" type="checkbox" />
+            <button type="submit" id="createBtn">Create Task</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="render-tasks">
+      <div class="render-tasks-wrapper">
+        <h3 style="margin-top: 0; text-decoration: underline">TASKS</h3>
+        <div id="tasks">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Location</th>
+                <th>Start Date</th>
+                <th>Due Date</th>
+                <th>Completed</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div id="globalActions">
+            <button class="filter-reset">RESET</button>
+            <button class="filter-notcompleted">SHOW NOT COMPLETED</button>
+            <button class="filter-overdue">SHOW OVERDUE</button>
+            <button class="delete-all-btn">DELETE ALL</button>
+          </div>
+        </div>
+        <div class="loader"></div>
+      </div>
+    </section>
+
+    <div id="errorMessage" class="error-message"></div>
+
+    <div id="successMessage" class="success-message"></div>
+
+    <div id="popoverDiv">
+      <div class="edit-form">
+        <div id="closePopover">x</div>
+        <form id="editForm">
+          <!---NOTE: THE ID INPUT BELOW IS 'HIDDEN'--->
+          <input type="text" name="id" id="editId" hidden />
+          <label for="title">Title</label>
+          <input id="editTitle" name="title" type="text" />
+          <label for="description">Description</label>
+          <input id="editDescription" name="description" type="text" />
+          <label for="location">Location</label>
+          <input id="editLocation" name="location" type="text" />
+          <label for="startDate">Start Date</label>
+          <input id="editStartDate" name="startDate" type="date" />
+          <label for="dueDate">Due Date</label>
+          <input id="editDueDate" name="dueDate" type="date" />
+          <label for="editCheckBox">Task is Completed</label>
+          <input id="editCheckBox" name="isCompleted" type="checkbox" />
+          <button type="submit" id="editBtn">Update Task</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
